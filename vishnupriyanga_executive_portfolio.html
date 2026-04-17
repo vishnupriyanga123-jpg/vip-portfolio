@@ -1,0 +1,398 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:0.875rem 2rem;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.topbar-left{display:flex;align-items:center;gap:1rem}
+.logo-mark{width:28px;height:28px;background:#0C447C;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#E6F1FB;flex-shrink:0}
+.topbar-name{font-size:14px;font-weight:500}
+.topbar-title{font-size:12px;color:var(--color-text-secondary)}
+.topbar-links{display:flex;gap:1.5rem;align-items:center}
+.topbar-links span{font-size:12px;color:var(--color-text-secondary);cursor:pointer}
+.topbar-links span:hover{color:var(--color-text-primary)}
+.topbar-cta{font-size:12px;padding:6px 14px;background:#0C447C;color:#E6F1FB;border:none;border-radius:var(--border-radius-md);cursor:pointer;font-weight:500}
+
+.hero-band{background:#042C53;padding:3.5rem 2rem 3rem;position:relative;overflow:hidden}
+.hero-band::after{content:'';position:absolute;right:0;top:0;width:40%;height:100%;background:#0C447C;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#85B7EB;margin-bottom:1rem;font-weight:500}
+.hero-name{font-size:40px;font-weight:500;color:#E6F1FB;line-height:1.1;margin-bottom:0.5rem}
+.hero-role{font-size:18px;color:#85B7EB;margin-bottom:1.5rem;font-weight:400}
+.hero-desc{font-size:14px;color:#B5D4F4;line-height:1.7;max-width:520px;margin-bottom:2rem}
+.hero-stats{display:flex;gap:2rem;margin-bottom:2rem}
+.hero-stat-val{font-size:28px;font-weight:500;color:#E6F1FB}
+.hero-stat-lab{font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px}
+.hero-actions{display:flex;gap:10px}
+.btn-white{font-size:13px;padding:9px 20px;background:#E6F1FB;color:#042C53;border:none;border-radius:var(--border-radius-md);cursor:pointer;font-weight:500}
+.btn-ghost{font-size:13px;padding:9px 20px;background:transparent;color:#B5D4F4;border:0.5px solid #185FA5;border-radius:var(--border-radius-md);cursor:pointer}
+
+.ticker{background:#0C447C;padding:0.5rem 2rem;overflow:hidden}
+.ticker-inner{display:flex;gap:3rem;font-size:12px;color:#85B7EB;white-space:nowrap}
+.ticker-item{display:flex;align-items:center;gap:6px}
+.ticker-dot{width:6px;height:6px;background:#1D9E75;border-radius:50%;flex-shrink:0}
+
+.body-wrap{max-width:900px;margin:0 auto;padding:0 2rem}
+
+.section{padding:2.5rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section:last-child{border-bottom:none}
+.sec-eyebrow{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#185FA5;font-weight:500;margin-bottom:1rem}
+.sec-title{font-size:20px;font-weight:500;margin-bottom:0.4rem}
+.sec-sub{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1.75rem}
+
+.metrics-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:2rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem}
+.metric-val{font-size:22px;font-weight:500;margin-bottom:2px}
+.metric-lab{font-size:11px;color:var(--color-text-secondary)}
+.metric-blue .metric-val{color:#185FA5}
+.metric-teal .metric-val{color:#0F6E56}
+.metric-purple .metric-val{color:#534AB7}
+.metric-amber .metric-val{color:#854F0B}
+
+.conf-card{background:#E6F1FB;border-radius:var(--border-radius-lg);padding:1.5rem;border-left:3px solid #185FA5;border-radius:0}
+.conf-title{font-size:15px;font-weight:500;color:#0C447C;margin-bottom:0.4rem}
+.conf-venue{font-size:13px;color:#185FA5;margin-bottom:1rem}
+.conf-body{font-size:13px;color:#185FA5;line-height:1.6;margin-bottom:1rem}
+.conf-sponsors{display:flex;flex-wrap:wrap;gap:6px}
+.conf-chip{font-size:11px;padding:3px 9px;background:white;color:#185FA5;border:0.5px solid #B5D4F4;border-radius:20px}
+
+.exp-row{display:grid;grid-template-columns:140px 1fr;gap:1.5rem;padding:1.25rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.exp-row:last-child{border-bottom:none}
+.exp-meta{padding-top:3px}
+.exp-date{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.exp-badge{display:inline-block;font-size:10px;padding:2px 7px;background:#E6F1FB;color:#0C447C;border-radius:20px;font-weight:500}
+.exp-role{font-size:15px;font-weight:500;margin-bottom:2px}
+.exp-org{font-size:13px;color:#185FA5;margin-bottom:6px}
+.exp-body{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.proj-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.proj-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem}
+.proj-icon{width:34px;height:34px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center}
+.proj-icon svg{width:16px;height:16px}
+.proj-period-badge{font-size:10px;padding:3px 8px;background:var(--color-background-secondary);color:var(--color-text-secondary);border-radius:20px}
+.proj-name{font-size:14px;font-weight:500;margin-bottom:5px;line-height:1.4}
+.proj-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.proj-result{display:inline-block;margin-top:8px;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.proj-result-blue{background:#E6F1FB;color:#0C447C}
+.proj-result-teal{background:#E1F5EE;color:#085041}
+.proj-result-purple{background:#EEEDFE;color:#3C3489}
+.proj-result-amber{background:#FAEEDA;color:#633806}
+
+.skills-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skill-group{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.skill-group-head{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;padding:4px 10px;background:var(--color-background-secondary);border-radius:20px;color:var(--color-text-primary)}
+
+.pub-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:start}
+.pub-status-col{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
+.pub-dot{width:10px;height:10px;background:#EF9F27;border-radius:50%}
+.pub-line{width:1px;height:40px;background:#EF9F27}
+.pub-status-label{font-size:10px;color:#854F0B;font-weight:500;writing-mode:vertical-rl;text-transform:uppercase;letter-spacing:0.06em}
+.pub-journal{font-size:10px;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em}
+.pub-title{font-size:14px;font-weight:500;line-height:1.5;margin-bottom:6px}
+.pub-authors{font-size:12px;color:var(--color-text-secondary)}
+
+.contact-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.contact-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem}
+.contact-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-text-secondary);margin-bottom:5px}
+.contact-val{font-size:13px;font-weight:500;word-break:break-all}
+.contact-val a{color:#185FA5;text-decoration:none}
+
+.footer{text-align:center;padding:1.5rem 2rem;font-size:11px;color:var(--color-text-secondary);border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+</style>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">VM</div>
+    <div>
+      <div class="topbar-name">Vishnupriyanga Manoharan</div>
+      <div class="topbar-title">VP Analytics &amp; Quantitative Research</div>
+    </div>
+  </div>
+  <div class="topbar-links">
+    <span>Research</span>
+    <span>Experience</span>
+    <span>Publications</span>
+    <button class="topbar-cta" onclick="sendPrompt('Write a cold outreach email introducing Vishnupriyanga to a fintech firm hiring a VP of Analytics')">Hire me ↗</button>
+  </div>
+</div>
+
+<div class="hero-band">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Quantitative Finance &middot; Crypto Markets &middot; AI Research</div>
+    <div class="hero-name">Vishnupriyanga<br>Manoharan</div>
+    <div class="hero-role">VP Analytics &amp; Financial Research Lead</div>
+    <div class="hero-desc">Building data-driven financial models at the intersection of geopolitical risk, blockchain markets, and AI — with peer-reviewed research and a GPA of 4.0 from NYU of Science &amp; Technology, Taiwan.</div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">18%</div>
+        <div class="hero-stat-lab">Volatility forecast lift</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">40%</div>
+        <div class="hero-stat-lab">Smart contract risk reduction</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">4.0</div>
+        <div class="hero-stat-lab">GPA (Master's)</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">1</div>
+        <div class="hero-stat-lab">Elsevier paper in review</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-white" onclick="sendPrompt('What roles would be the best fit for Vishnupriyanga based on her resume?')">Explore fit roles ↗</button>
+      <button class="btn-ghost">vishnupriyanga123@gmail.com</button>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item"><div class="ticker-dot"></div>ICIEA 2025 Presenter &mdash; Seoul, South Korea</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Elsevier Paper Under Review &mdash; Technology in Society</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>BSGVAR Modeling &middot; Bayesian Econometrics &middot; Blockchain Security</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>GPA 4.0 &middot; National Yunlin University of Science &amp; Technology</div>
+  </div>
+</div>
+
+<div class="body-wrap">
+
+  <div class="section">
+    <div class="sec-eyebrow">Impact at a glance</div>
+    <div class="metrics-row">
+      <div class="metric metric-blue">
+        <div class="metric-val">18%</div>
+        <div class="metric-lab">Volatility forecast improvement via BSGVAR</div>
+      </div>
+      <div class="metric metric-teal">
+        <div class="metric-val">40%</div>
+        <div class="metric-lab">Smart contract vulnerabilities removed</div>
+      </div>
+      <div class="metric metric-purple">
+        <div class="metric-val">22%</div>
+        <div class="metric-lab">Gas fee reduction via consensus optimization</div>
+      </div>
+      <div class="metric metric-amber">
+        <div class="metric-val">4+</div>
+        <div class="metric-lab">Active research projects across 3 domains</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Featured achievement</div>
+    <div class="conf-card">
+      <div class="conf-title">International Conference Presenter — ICIEA 2025</div>
+      <div class="conf-venue">12th International Conference on Industrial Engineering &amp; Applications &middot; Seoul, South Korea</div>
+      <div class="conf-body">Presented "Geopolitical Risk and Cryptocurrency Markets: Reviewing Ethereum's Returns and Volatility using R Program" — a study applying Bayesian Structural VAR to quantify how geographic political uncertainty drives Ethereum market behavior. Co-authored with Prof. Dramane Germain Thiombiano.</div>
+      <div class="conf-sponsors">
+        <span class="conf-chip">SCIEI</span>
+        <span class="conf-chip">Korea University</span>
+        <span class="conf-chip">National University of Singapore</span>
+        <span class="conf-chip">Asia University</span>
+        <span class="conf-chip">Macau Univ. of Science &amp; Tech.</span>
+        <span class="conf-chip">Western Washington University</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Career timeline</div>
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-date">Aug 2024 — Present</div>
+        <span class="exp-badge">Current</span>
+      </div>
+      <div>
+        <div class="exp-role">Research Assistant — AI Lab</div>
+        <div class="exp-org">National Yunlin University of Science &amp; Technology</div>
+        <div class="exp-body">Statistical validation in R including time-series modeling, hypothesis testing, blockchain security analysis, and temporal sequence analysis to support research conclusions.</div>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-date">Oct 2023 — Present</div>
+        <span class="exp-badge">Current</span>
+      </div>
+      <div>
+        <div class="exp-role">Cryptocurrency Market Volatility Analyst</div>
+        <div class="exp-org">YunTech · Taiwan</div>
+        <div class="exp-body">Modeled geopolitical risk impact on crypto market volatility using BSGVAR, achieving 18% improvement in forecast accuracy. Validated models with EViews and R robustness checks.</div>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-date">Feb 2025 — Present</div>
+        <span class="exp-badge">Current</span>
+      </div>
+      <div>
+        <div class="exp-role">Teaching Assistant</div>
+        <div class="exp-org">YunTech · Douliu, Taiwan</div>
+        <div class="exp-body">Supported course delivery — grading assignments, clarifying finance concepts, and guiding students through quantitative tutorials.</div>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-date">Jun 2022 — Aug 2023</div>
+      </div>
+      <div>
+        <div class="exp-role">Executive Assistant</div>
+        <div class="exp-org">Ignited Minds · Coimbatore, India</div>
+        <div class="exp-body">Blockchain development using Solidity, Smart Contracts, Web3.js, Hardhat, and Truffle. Managed compliance processes aligned with corporate governance standards.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Research portfolio</div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:#E6F1FB">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2v12" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="5" stroke="#185FA5" stroke-width="1.5"/></svg>
+          </div>
+          <span class="proj-period-badge">Jan 2024 — Present</span>
+        </div>
+        <div class="proj-name">Geopolitical Uncertainty &amp; Ethereum Volatility</div>
+        <div class="proj-body">Applied BSGVAR to model how geographic political risk indexes drive Ethereum returns and volatility. Robustness validated in R and EViews.</div>
+        <span class="proj-result proj-result-blue">Conference paper presented · ICIEA 2025</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:#E1F5EE">
+            <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#0F6E56" stroke-width="1.5"/><path d="M5 8h6M8 5v6" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="proj-period-badge">Feb–Sep 2024</span>
+        </div>
+        <div class="proj-name">Smart Contract Security Analysis</div>
+        <div class="proj-body">Cryptographic verification via SHA-256 &amp; ECC and consensus optimization (PoW/PoS) cut contract vulnerabilities by 40% and gas fees by 22%.</div>
+        <span class="proj-result proj-result-teal">40% risk reduction achieved</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:#EEEDFE">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M4 12L8 4l4 8" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9h5" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="proj-period-badge">Jul–Dec 2024</span>
+        </div>
+        <div class="proj-name">HEMDT — Medical Microarray Feature Selection</div>
+        <div class="proj-body">Hybrid GA–PSO ensemble with Deep Metric Transformation for high-dimensional medical microarray classification. Implemented in Python and R.</div>
+        <span class="proj-result proj-result-purple">ML + clinical data fusion</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:#FAEEDA">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#854F0B" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="proj-period-badge">Dec 2024 — Present</span>
+        </div>
+        <div class="proj-name">Packaging &amp; Consumer Decision-Making</div>
+        <div class="proj-body">Solo market survey across India; regression and decision-tree analyses in R to identify drivers of sustainable packaging adoption among consumers.</div>
+        <span class="proj-result proj-result-amber">Ongoing · solo-led study</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Publication</div>
+    <div class="pub-card">
+      <div class="pub-status-col">
+        <div class="pub-dot"></div>
+        <div class="pub-line"></div>
+        <div class="pub-status-label">Review</div>
+      </div>
+      <div>
+        <div class="pub-journal">Technology in Society · Elsevier · Jun 2025</div>
+        <div class="pub-title">Forecasting Bitcoin Mining Energy Consumption: Trends, Statistical Analysis, and Sustainability Implications</div>
+        <div class="pub-authors">Vishnupriyanga Manoharan · D. Thiombiano · J. Liu</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Core competencies</div>
+    <div class="skills-wrap">
+      <div class="skill-group">
+        <div class="skill-group-head">Financial &amp; quantitative analysis</div>
+        <div class="skill-pills">
+          <span class="pill">BSGVAR Modeling</span><span class="pill">ROI Analysis</span><span class="pill">Forecasting</span><span class="pill">Econometrics</span><span class="pill">Time Series</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head">Programming &amp; data</div>
+        <div class="skill-pills">
+          <span class="pill">R</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">MATLAB</span><span class="pill">SAS</span><span class="pill">C/C++</span><span class="pill">EViews</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head">Blockchain &amp; DeFi</div>
+        <div class="skill-pills">
+          <span class="pill">Solidity</span><span class="pill">Smart Contracts</span><span class="pill">Web3.js</span><span class="pill">DeFi</span><span class="pill">Hardhat</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head">Statistical methods</div>
+        <div class="skill-pills">
+          <span class="pill">Bayesian Methods</span><span class="pill">Big Data</span><span class="pill">Hypothesis Testing</span><span class="pill">GA–PSO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Education</div>
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-date">Sep 2023 — Jun 2025</div>
+        <span class="exp-badge" style="background:#E1F5EE;color:#085041">GPA 4.0</span>
+      </div>
+      <div>
+        <div class="exp-role">Master's in Finance / Financial Studies</div>
+        <div class="exp-org">National Yunlin University of Science and Technology · Taiwan</div>
+        <div class="exp-body">Specialized in quantitative finance, econometrics, and data-driven financial research.</div>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-date">Jun 2019 — Aug 2022</div>
+        <span class="exp-badge" style="background:#EEEDFE;color:#3C3489">GPA 8.8</span>
+      </div>
+      <div>
+        <div class="exp-role">Bachelor's in Mathematics</div>
+        <div class="exp-org">Sri Sarada Mahavidhyalayam College of Arts · India</div>
+        <div class="exp-body">Strong foundation in mathematics, statistics, and analytical problem-solving.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Get in touch</div>
+    <div class="contact-strip">
+      <div class="contact-item">
+        <div class="contact-lbl">Email</div>
+        <div class="contact-val"><a href="mailto:vishnupriyanga123@gmail.com">vishnupriyanga123@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Phone</div>
+        <div class="contact-val">0981064342</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Location</div>
+        <div class="contact-val">Yunlin County, Taiwan</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">LinkedIn</div>
+        <div class="contact-val"><a href="https://www.linkedin.com/in/vishnupriyanga" target="_blank">linkedin.com/in/vishnupriyanga</a></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; 2025 Vishnupriyanga Manoharan &middot; VP Analytics &amp; Quantitative Research &middot; Yunlin, Taiwan
+</div>
